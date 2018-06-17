@@ -9,6 +9,7 @@
 #include "mesh.hpp"
 #include "primitive/aabox.hpp"
 #include "util.hpp"
+#include <array>
 
 /* vertex layout:          edge layout:          face layout:
  *
