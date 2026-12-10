@@ -65,6 +65,4 @@ unix {
   icon256.files   = ../unix/icon/256x256/dilay.png
   INSTALLS       += icon256
 
-  format.commands = clang-format -style=file -i $$SOURCES $$HEADERS
-  QMAKE_EXTRA_TARGETS += format
 }

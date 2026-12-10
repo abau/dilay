@@ -40,7 +40,7 @@ protected:
   void tabletEvent (QTabletEvent*);
   void keyPressEvent (QKeyEvent*);
   void keyReleaseEvent (QKeyEvent*);
-  void enterEvent (QEvent*);
+  void enterEvent (QEnterEvent*);
   void contextMenuEvent (QContextMenuEvent*);
 
 private:

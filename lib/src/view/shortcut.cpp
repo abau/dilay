@@ -4,6 +4,7 @@
  */
 #include <QShortcut>
 #include <QString>
+#include <QWidget>
 #include "view/input.hpp"
 #include "view/shortcut.hpp"
 

@@ -250,7 +250,7 @@ struct ViewGlWidget::Impl
     this->self->QOpenGLWidget::keyReleaseEvent (e);
   }
 
-  void enterEvent (QEvent*) { this->self->setFocus (); }
+  void enterEvent (QEnterEvent*) { this->self->setFocus (); }
 
   void contextMenuEvent (QContextMenuEvent* event)
   {
@@ -286,5 +286,5 @@ DELEGATE1 (void, ViewGlWidget, wheelEvent, QWheelEvent*)
 DELEGATE1 (void, ViewGlWidget, tabletEvent, QTabletEvent*)
 DELEGATE1 (void, ViewGlWidget, keyPressEvent, QKeyEvent*)
 DELEGATE1 (void, ViewGlWidget, keyReleaseEvent, QKeyEvent*)
-DELEGATE1 (void, ViewGlWidget, enterEvent, QEvent*)
+DELEGATE1 (void, ViewGlWidget, enterEvent, QEnterEvent*)
 DELEGATE1 (void, ViewGlWidget, contextMenuEvent, QContextMenuEvent*)

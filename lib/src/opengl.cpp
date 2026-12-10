@@ -3,8 +3,8 @@
  * Use and redistribute under the terms of the GNU General Public License
  */
 #include <QOpenGLContext>
-#include <QOpenGLExtensions>
 #include <QOpenGLFunctions_2_1>
+#include <QOpenGLVersionFunctionsFactory>
 #include <glm/glm.hpp>
 #include <iostream>
 #include <memory>
@@ -39,8 +39,8 @@ namespace OpenGL
   static_assert (sizeof (int) >= 4, "type does not meet size required by OpenGL");
   static_assert (sizeof (float) >= 4, "type does not meet size required by OpenGL");
 
-  static QOpenGLFunctions_2_1*                                  fun = nullptr;
-  static std::unique_ptr<QOpenGLExtension_EXT_geometry_shader4> gsFun;
+  static QOpenGLFunctions_2_1* fun = nullptr;
+  static PFNGLPROGRAMPARAMETERIEXTPROC                         gsFun = nullptr;
 
   void setDefaultFormat ()
   {
@@ -57,7 +57,8 @@ namespace OpenGL
 
   void initializeFunctions (bool initGeometryShader)
   {
-    fun = QOpenGLContext::currentContext ()->versionFunctions<QOpenGLFunctions_2_1> ();
+    fun = QOpenGLVersionFunctionsFactory::get<QOpenGLFunctions_2_1> (
+      QOpenGLContext::currentContext ());
     if (fun == nullptr)
     {
       DILAY_PANIC ("could not obtain OpenGL 2.1 context")
@@ -70,12 +71,12 @@ namespace OpenGL
         QOpenGLContext::currentContext ()->hasExtension (QByteArray ("GL_EXT_geometry_shader4"));
       if (support)
       {
-        gsFun = std::make_unique<QOpenGLExtension_EXT_geometry_shader4> ();
+        gsFun = reinterpret_cast<PFNGLPROGRAMPARAMETERIEXTPROC> (
+          QOpenGLContext::currentContext ()->getProcAddress ("glProgramParameteriEXT"));
         if (gsFun == nullptr)
         {
           DILAY_PANIC ("could not initialize GL_EXT_geometry_shader4 extension")
         }
-        gsFun->initializeOpenGLFunctions ();
       }
     }
 
@@ -248,9 +249,9 @@ namespace OpenGL
       gmId = compileShader (GL_GEOMETRY_SHADER_EXT, Shader::geometryShader ());
       fun->glAttachShader (programId, gmId);
 
-      gsFun->glProgramParameteriEXT (programId, GL_GEOMETRY_VERTICES_OUT_EXT, 3);
-      gsFun->glProgramParameteriEXT (programId, GL_GEOMETRY_INPUT_TYPE_EXT, GL_TRIANGLES);
-      gsFun->glProgramParameteriEXT (programId, GL_GEOMETRY_OUTPUT_TYPE_EXT, GL_TRIANGLE_STRIP);
+      gsFun (programId, GL_GEOMETRY_VERTICES_OUT_EXT, 3);
+      gsFun (programId, GL_GEOMETRY_INPUT_TYPE_EXT, GL_TRIANGLES);
+      gsFun (programId, GL_GEOMETRY_OUTPUT_TYPE_EXT, GL_TRIANGLE_STRIP);
     }
 
     fun->glBindAttribLocation (programId, OpenGL::PositionIndex, "position");
