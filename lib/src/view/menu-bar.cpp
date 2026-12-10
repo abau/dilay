@@ -5,6 +5,7 @@
 #include <QDesktopServices>
 #include <QFileDialog>
 #include <QMenuBar>
+#include <QStandardPaths>
 #include "../util.hpp"
 #include "history.hpp"
 #include "scene.hpp"
@@ -156,7 +157,7 @@ void ViewMenuBar::setup (ViewMainWindow& mainWindow, ViewGlWidget& glWidget)
     editMenu, QObject::tr ("&Configuration..."), QKeySequence (),
     [&mainWindow, &glWidget]() { ViewConfiguration::show (mainWindow, glWidget); });
 
-  ViewUtil::addAction (viewMenu, QObject::tr ("Toggle &info pane"), Qt::CTRL + Qt::Key_I,
+  ViewUtil::addAction (viewMenu, QObject::tr ("Toggle &info pane"), Qt::CTRL | Qt::Key_I,
                        [&mainWindow]() {
                          if (mainWindow.infoPane ().isVisible ())
                          {
@@ -170,10 +171,10 @@ void ViewMenuBar::setup (ViewMainWindow& mainWindow, ViewGlWidget& glWidget)
 
   viewMenu.addSeparator ();
 
-  ViewUtil::addAction (viewMenu, QObject::tr ("&Snap camera"), Qt::SHIFT + Qt::Key_C,
+  ViewUtil::addAction (viewMenu, QObject::tr ("&Snap camera"), Qt::SHIFT | Qt::Key_C,
                        [&glWidget]() { glWidget.immediateMoveCamera ().snap (); });
 
-  ViewUtil::addAction (viewMenu, QObject::tr ("Reset &gaze point"), Qt::ALT + Qt::Key_C,
+  ViewUtil::addAction (viewMenu, QObject::tr ("Reset &gaze point"), Qt::ALT | Qt::Key_C,
                        [&glWidget]() { glWidget.immediateMoveCamera ().resetGazePoint (); });
 
   viewMenu.addSeparator ();
@@ -184,7 +185,7 @@ void ViewMenuBar::setup (ViewMainWindow& mainWindow, ViewGlWidget& glWidget)
                          mainWindow.update ();
                        });
 
-  ViewUtil::addAction (viewMenu, QObject::tr ("Toggle &shading"), Qt::SHIFT + Qt::Key_W,
+  ViewUtil::addAction (viewMenu, QObject::tr ("Toggle &shading"), Qt::SHIFT | Qt::Key_W,
                        [&mainWindow, &glWidget]() {
                          glWidget.state ().scene ().toggleShading ();
                          mainWindow.update ();
